@@ -1,85 +1,134 @@
-/*--------------------------------------------------------------------------------------------------
-String Manipulation Functions
---------------------------------------------------------------------------------------------------*/
+// --- STRING MANIPULATION FUNCTIONS ---
 
-// Reverse a String
-function reverseString(str) {
-  return str.split('').reverse().join('');
+function reverseString(s) {
+  var reversed = "";
+  var i;
+  for (i = s.length - 1; i >= 0; i--) {
+    reversed = reversed + s[i];
+  }
+  return reversed;
 }
 
-// Count Characters
-function countCharacters(str) {
-  return str.length;
+function countCharacters(s) {
+  return s.length;
 }
 
-// Capitalize Words
-function capitalizeWords(sentence) {
-  return sentence.split(' ').map(word => {
-    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-  }).join(' ');
-}
+function capitalizeWords(s) {
+  var result = "";
+  var capitalizeNext = 1;
+  var i;
+  var char;
 
-/*--------------------------------------------------------------------------------------------------
-Array Functions
---------------------------------------------------------------------------------------------------*/
+  for (i = 0; i < s.length; i++) {
+    char = s[i];
 
-// Find Maximum and Minimum
-function findMax(arr) {
-  return Math.max(...arr);
-}
-
-function findMin(arr) {
-  return Math.min(...arr);
-}
-
-// Sum of Array
-function sumArray(arr) {
-  return arr.reduce((sum, current) => sum + current, 0);
-}
-
-// Filter Array
-function filterArray(arr, condition) {
-  return arr.filter(condition);
-}
-
-/*--------------------------------------------------------------------------------------------------
-Mathematical Functions
---------------------------------------------------------------------------------------------------*/
-
-// Factorial
-function factorial(n) {
-  if (n < 0) return -1;
-  if (n === 0) return 1;
-  let result = 1;
-  for (let i = 2; i <= n; i++) {
-    result *= i;
+    if (char === " ") {
+      result = result + char;
+      capitalizeNext = 1;
+    } else {
+      if (capitalizeNext === 1) {
+        result = result + char.toUpperCase();
+        capitalizeNext = 0;
+      } else {
+        result = result + char;
+      }
+    }
   }
   return result;
 }
 
-// Prime Number Check
-function isPrime(num) {
-  if (num <= 1) return false;
-  for (let i = 2; i < num; i++) {
-    if (num % i === 0) {
-      return false;
+// --- ARRAY FUNCTIONS ---
+
+function findMaximum(arr) {
+  var max = arr[0];
+  var i;
+  for (i = 1; i < arr.length; i++) {
+    if (arr[i] > max) {
+      max = arr[i];
     }
   }
-  return true;
+  return max;
 }
 
-// Fibonacci Sequence
-function fibonacciSequence(terms) {
-  if (terms <= 0) {
-    return [];
-  } else if (terms === 1) {
-    return [0];
+function findMinimum(arr) {
+  var min = arr[0];
+  var i;
+  for (i = 1; i < arr.length; i++) {
+    if (arr[i] < min) {
+      min = arr[i];
+    }
+  }
+  return min;
+}
+
+function sumArray(arr) {
+  var total = 0;
+  var i;
+  for (i = 0; i < arr.length; i++) {
+    total = total + arr[i];
+  }
+  return total;
+}
+
+function filterArray(arr) {
+  var newArr = [];
+  var i;
+  var newIndex = 0;
+  for (i = 0; i < arr.length; i++) {
+    if (arr[i] > 10) {
+      newArr[newIndex] = arr[i];
+      newIndex = newIndex + 1;
+    }
+  }
+  return newArr;
+}
+
+// --- MATHEMATICAL FUNCTIONS ---
+
+function factorial(n) {
+  var result = 1;
+  var i;
+  if (n < 0) {
+    return -1;
+  }
+  for (i = 1; i <= n; i++) {
+    result = result * i;
+  }
+  return result;
+}
+
+function isPrime(n) {
+  var i;
+  if (n <= 1) {
+    return 0;
+  }
+  for (i = 2; i * i <= n; i++) {
+    if (n % i === 0) {
+      return 0;
+    }
+  }
+  return 1;
+}
+
+function fibonacciSequence(n) {
+  var fib = [];
+  var i;
+
+  if (n <= 0) {
+    return fib;
   }
 
-  const sequence = [0, 1];
-  for (let i = 2; i < terms; i++) {
-    const nextTerm = sequence[i - 1] + sequence[i - 2];
-    sequence.push(nextTerm);
+  fib[0] = 0;
+
+  if (n === 1) {
+    return fib;
   }
-  return sequence;
+
+  fib[1] = 1;
+
+  for (i = 2; i < n; i++) {
+    fib[i] = fib[i - 1] + fib[i - 2];
+  }
+
+  return fib;
 }
